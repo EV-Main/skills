@@ -30,11 +30,12 @@
             inherit pkgs rust;
             build.enable = false;
           };
+          oldestSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
           github = v_flakes.github {
             inherit pkgs pname rs;
             enable = true;
             publishCachix = "valeratrades";
-            lastSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
+            inherit oldestSupportedVersion;
             jobs.default = true;
             jobs.errors.install = { packages = [ "mold" "git" ]; }; # brings nix itself: tests evaluate the home-manager module
             jobs.warnings.install = { packages = [ "mold" ]; debug = true; };
@@ -43,7 +44,7 @@
           readme = v_flakes.readme-fw {
             inherit pkgs pname;
             defaults = true;
-            lastSupportedVersion = "";
+            inherit oldestSupportedVersion;
             rootDir = ./.;
             badges = [ "loc" ];
           };
